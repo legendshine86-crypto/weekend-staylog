@@ -29,6 +29,7 @@
   "summary": "카드에 보일 1줄 핵심 요약",
   "stay_date": "12/28(일) 체크인 · 1박 기준",
   "price": "객실명 00,000원 · 객실명 00,000원",
+  "price_items": ["객실명 00,000원", "객실명 00,000원"],
   "price_note": "할인·세금 포함 여부",
   "checked_at": "2026.12.26 10시 확인",
   "price_disclaimer": "날짜·잔여 객실에 따라 달라질 수 있어요",
@@ -42,14 +43,19 @@
 }
 ```
 
-3. **push**:
+> `price_items`는 선택 항목이에요. 넣으면 객실별 가격이 줄바꿈 단위로 깔끔하게 표시되고, 없으면 `price` 한 줄로 표시됩니다.
 
-```bash
-cd /workspace/projects/weekend-staylog
-git add -A && git commit -m "add stay 02" && git push
-```
+3. **반영 (택1)**
 
-push 후 30초~1분 안에 GitHub Pages가 자동 재배포되어 사이트에 반영됩니다. (번호 배지·검색 칩·딥링크는 자동으로 생깁니다.)
+   - **GitHub 웹 업로드 (현재 바로 되는 방법)** — https://github.com/legendshine86-crypto/weekend-staylog/upload/main 에서 수정한 `stays.json`(과 새 `images/NN.jpg`는 `/upload/main/images`)을 드래그해 업로드 → Commit changes. 30초~1분 안에 자동 반영됩니다.
+   - **git push (Pickle GitHub 연결에 이 저장소가 추가된 뒤)** —
+
+     ```bash
+     cd /workspace/projects/weekend-staylog
+     git add -A && git commit -m "add stay 02" && git push
+     ```
+
+   (번호 배지·검색 칩·딥링크는 자동으로 생깁니다. 파일 업로드 경로는 GitHub 웹 UI 제한으로 `git push`가 403이 날 때의 정식 우회 경로입니다.)
 
 ## 꼭 지킬 것
 
@@ -61,5 +67,5 @@ push 후 30초~1분 안에 GitHub Pages가 자동 재배포되어 사이트에 �
 
 ## 삭제·수정
 
-- 숙소 삭제: `stays.json`에서 해당 블록을 지우고 push. (번호는 재사용하지 말고 그대로 비워 두는 것을 권장 — DM으로 이미 안내한 번호가 다른 숙소를 가리키면 안 됨)
-- 가격 변경: 해당 블록의 `price`·`stay_date`·`checked_at`만 바꾸고 push.
+- 숙소 삭제: `stays.json`에서 해당 블록을 지우고 반영(위 3번). (번호는 재사용하지 말고 그대로 비워 두는 것을 권장 — DM으로 이미 안내한 번호가 다른 숙소를 가리키면 안 됨)
+- 가격 변경: 해당 블록의 `price`·`price_items`·`stay_date`·`checked_at`만 바꾸고 반영.

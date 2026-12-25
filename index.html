@@ -224,7 +224,9 @@
     padding: 9px 11px;
   }
   .stay-date { font-size: 13.5px; font-weight: 800; color: var(--ocean); }
-  .price-main { font-size: 19px; font-weight: 900; color: var(--ocean-deep); letter-spacing: -0.02em; margin-top: 1px; }
+  .price-main { font-size: 19px; font-weight: 900; color: var(--ocean-deep); letter-spacing: -0.02em; margin-top: 1px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; }
+  .price-main .price-item { white-space: nowrap; }
+  .price-main .price-sep { color: #5a9bc7; font-weight: 800; }
   .price-note { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); margin-top: 2px; }
   .price-small { font-size: 12.5px; color: var(--muted); margin-top: 4px; font-weight: 500; }
 
@@ -471,6 +473,20 @@
     });
   }
 
+  function buildPriceMain(stay) {
+    var box = h('div', { class: 'price-main' });
+    var items = Array.isArray(stay.price_items) ? stay.price_items.filter(Boolean) : null;
+    if (items && items.length) {
+      items.forEach(function (t, i) {
+        if (i > 0) box.appendChild(h('span', { class: 'price-sep', 'aria-hidden': 'true', text: '·' }));
+        box.appendChild(h('span', { class: 'price-item', text: t }));
+      });
+    } else {
+      box.appendChild(h('span', { class: 'price-item', text: stay.price || '' }));
+    }
+    return box;
+  }
+
   function buildCard(stay) {
     var mediaChildren = [];
     if (stay.image) {
@@ -503,7 +519,7 @@
       stay.summary ? h('p', { class: 'summary', text: stay.summary }) : null,
       h('div', { class: 'price-box' },
         stay.stay_date ? h('div', { class: 'stay-date', text: stay.stay_date }) : null,
-        h('div', { class: 'price-main', text: stay.price }),
+        buildPriceMain(stay),
         stay.price_note ? h('div', { class: 'price-note', text: stay.price_note }) : null,
         h('div', { class: 'price-small', text: (stay.checked_at ? stay.checked_at + ' · ' : '') + (stay.price_disclaimer || '') })
       ),
